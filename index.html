@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Marginalia</title>
+<meta name="claude:search" content="Marginalia is a Korean log and chat-image editor. You type straight onto a paper preview, turn lines into speech bubbles, quotes or script lines, add photos, and save the result as PNG images. Themes include classic paper, airmail, Christmas postcard, messenger chat, magazine spread and e-book page.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo&family=Noto+Serif+KR&family=Gowun+Batang&family=Hahmlet&family=Noto+Sans+KR&family=Gowun+Dodum&display=swap">
 <style>
 :root{--bg:#f5f2ee;--surface:#fff;--surface2:#fcfbfa;--text:#292521;--sub:#8e8277;--label:#695d55;--line:#e7e0d8;--field:#e1d8cf;--h3:#9a8474;--btn:#3d3331;--btnText:#fff;--sel:#fff7f4;--selLine:#ad7c75;--warn:#b25a3c;--tbBg:#2e2725;--tbFg:#f4ede6;--tbOn:#ffffff2e;--tbLine:#ffffff30;
@@ -42,6 +44,7 @@ label.mode small{display:block;color:var(--sub);font-size:11px;margin-top:3px;li
 .template .sw-air{border-radius:2px;background:repeating-linear-gradient(-45deg,#d8373b 0 3px,#f3ead8 3px 5px,#2c4aa0 5px 8px,#f3ead8 8px 10px)}
 /* 항공우편 테두리: 종이 가장자리에 빨강·파랑 사선 띠 */
 #doc.t-air{position:relative}
+#doc.t-xmas{padding-top:22.06%;padding-bottom:22.06%}
 #doc.t-air::after{content:'';position:absolute;inset:0;border:14px solid transparent;border-image:repeating-linear-gradient(-45deg,#d8373b 0 10px,transparent 10px 17px,#2c4aa0 17px 27px,transparent 27px 34px) 14;pointer-events:none}
 .template .sw-grad{border-radius:4px;background:linear-gradient(135deg,#f6c9d4,#c9d8f3)}
 .valign{display:flex;gap:16px;align-items:center;font-size:12px;color:var(--label);margin:0 0 10px}
@@ -206,7 +209,7 @@ input[type=color]{height:40px;padding:4px}input[type=range]{padding:0}input[type
 <div class="valign"><span>시작 위치</span><label><input type="radio" name="valign" value="center" checked>가운데</label><label><input type="radio" name="valign" value="top">상단</label></div>
 <div class="templates">
 <button class="template active" data-template="classic"><span class="ti">✦</span>클래식</button><button class="template" data-template="vintage"><span class="ti">❧</span>빈티지</button><button class="template" data-template="dark"><span class="ti">☾</span>다크</button><button class="template" data-template="pink"><span class="ti">♡</span>로즈</button>
-<button class="template" data-template="air"><span class="ti sw-air"></span>항공우편</button><button class="template" data-template="grad"><span class="ti sw-grad"></span>그라데이션</button><button class="template" data-template="photo"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><circle cx="5.5" cy="6.5" r="1.3"/><path d="M2 12.5l4-4 3 3 2-2 3.5 3.5"/></svg>사진 배경</button></div>
+<button class="template" data-template="air"><span class="ti sw-air"></span>항공우편</button><button class="template" data-template="xmas"><span class="ti" style="color:#c8423a">❄</span>크리스마스</button><button class="template" data-template="grad"><span class="ti sw-grad"></span>그라데이션</button><button class="template" data-template="photo"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><circle cx="5.5" cy="6.5" r="1.3"/><path d="M2 12.5l4-4 3 3 2-2 3.5 3.5"/></svg>사진 배경</button></div>
 <div id="gradOpts" class="topt" hidden><div class="controls"><label>시작 색<input id="g1" type="color" value="#fff0f3"></label><label>끝 색<input id="g2" type="color" value="#e6ecf8"></label><label class="wide">각도 <input id="gA" type="range" min="0" max="360" value="160"></label></div></div>
 <div id="photoOpts" class="topt" hidden><label class="field" for="bg">배경 이미지 (선택)</label><input id="bg" type="file" accept="image/*">
 <div id="bgAdj" hidden><details class="adj"><summary>사진 조절 · 밝기·확대·위치</summary>
@@ -304,7 +307,7 @@ input[type=color]{height:40px;padding:4px}input[type=range]{padding:0}input[type
 </div></main></div>
 <script>
 const $=id=>document.getElementById(id);
-const presets={classic:['#fffdf8','#413932','#a88a79'],vintage:['#e9dfcb','#493e33','#98795c'],dark:['#25272e','#e9e4dc','#bdad96'],pink:['#fff0f3','#59404a','#b88496'],msg:['#ffffff','#1c1c1e','#8e8e93'],grad:['#ffffff','#2a2420',''],air:['#f3ead8','#3b3430','#2c4aa0'],photo:['#ffffff','#2a2420','']};
+const presets={classic:['#fffdf8','#413932','#a88a79'],vintage:['#e9dfcb','#493e33','#98795c'],dark:['#25272e','#e9e4dc','#bdad96'],pink:['#fff0f3','#59404a','#b88496'],msg:['#ffffff','#1c1c1e','#8e8e93'],grad:['#ffffff','#2a2420',''],air:['#f3ead8','#3b3430','#2c4aa0'],xmas:['#f1e9de','#3d2f2a','#c03a2b'],photo:['#ffffff','#2a2420','']};
 // 메시지 테마: 내 말풍선은 파랑, 상대는 회색, 글은 날짜 표시처럼 작은 회색 가운데 글씨
 // 대화형 모드별 색. pill: 설명 글을 둥근 캡슐에 담기, nameColor: 이름을 멤버 색으로
 const CHAT={imsg:{paper:'#ffffff',ink:'#1c1c1e',acc:'#8e8e93',me:'#2f7cf6',other:'#e9e9eb',rad:18},
@@ -483,7 +486,7 @@ function normalize(){
 }
 let _smc=null;const scriptMC=()=>_smc||(_smc=document.createElement('canvas').getContext('2d'));
 function decorate(){
-  const ink=$('ink').value,bO=$('bO').value/100;let prev=null;
+  const ink=$('ink').value,bO=$('bO').value/100;let prev=null,xi=0;const xm=mode==='basic'&&template==='xmas';
   for(const el of doc.children){
     el.classList.remove('tl','tL','tR','bL','bR');
     const t=el.dataset.t,fs=+el.dataset.fs||0;let css='';
@@ -500,6 +503,7 @@ function decorate(){
       {const ac=m?m.color:col;css+=`--avc:${ac};--avt:${lum(ac)>150?'#2a2420':'#fff'};`;}if(m&&m.img)css+=`--av:url("${m.img}");`;
     }
     if(t==='photo'){const im=imgs[el.dataset.k];if(!el.dataset.fa&&im&&im.el.naturalWidth)el.dataset.fa=(im.el.naturalHeight/im.el.naturalWidth).toFixed(4);css+=`--fw:${el.dataset.fw||1};--fa:${el.dataset.fa||.66};`}
+    if(xm&&t==='text'&&readText(el).trim())css+=`color:${XCOL[xi++%2]};`;
     el.style.cssText=css;if(t==='photo')updPhoto(el);prev=el;
   }
   // 꼬리 붙일 말풍선: 기본은 연속 중 첫 번째(위쪽), 대화형은 연속 중 마지막(아래쪽)
@@ -520,6 +524,7 @@ function applyDocStyle(){
   let bg=paper;
   if(isPhoto()&&bgData){const v=bgVeil(),o=rgba(v.col,v.o),k=bgCrop(doc.offsetHeight/Math.max(1,doc.offsetWidth));bg=`linear-gradient(${o},${o}),url("${bgData}") ${k?`${(1+(+$('bgPx').value)/100)*50}% ${(1+(+$('bgPy').value)/100)*50}%/${k.dw*100}% auto`:'center/cover'} no-repeat,${paper}`}
   else if(isGrad())bg=`linear-gradient(${$('gA').value}deg,${$('g1').value},${$('g2').value})`;
+  if(mode==='basic'&&template==='xmas')bg=`url("${xmasURL()}") 0 0/100% 100% no-repeat,${paper}`;
   s.background=bg;decorate();
 }
 function buildDoc(list){doc.textContent='';imgs={};(list&&list.length?list:[{}]).forEach(b=>doc.appendChild(makeBlk(b)));normalize();decorate();render()}
@@ -722,7 +727,7 @@ function tools(c,C){const has='letterSpacing' in c;return{ls:v=>{if(has)c.letter
 //  para : 글·인용 (빈 자리 너비에 맞춰 줄을 나눔)   box : 말풍선·가름선·사진(기본) (떠 있는 사진 아래로 내려감)
 //  float: 왼쪽/오른쪽 사진 (글이 옆을 감쌈)            pin : 페이지 상단/하단 사진          brk : 나누기
 function blocks(mc,C,colW,cw,model){
-  const T=tools(mc,C),out=[];
+  const T=tools(mc,C),out=[];let xi=0;const xm=mode==='basic'&&template==='xmas';
   const gapTo=(m,nx)=>!nx?0:isScript()&&TALK[nx.t]?Math.round(C.GAP*.6):nx.cont?6:(nx.t==='quote'&&m.t==='quote')?0:TALK[nx.t]?Math.round(C.GAP*.75):C.GAP;
   // 꾸밈이 섞인 글: 폭 재기와 그리기
   const rich=(m,f,lh)=>{
@@ -757,9 +762,9 @@ function blocks(mc,C,colW,cw,model){
       return;
     }
     if(m.t==='text'||m.t==='quote'){
-      const q=m.t==='quote',ind=q?18:0,al=q?'left':(m.al||(isEbook()?'justify':centered()||small?'center':'left')),X=rich(m,f,lh);if(q&&!X.text.trim())return;
+      const q=m.t==='quote',ind=q?18:0,al=q?'left':(m.al||(isEbook()?'justify':centered()||small?'center':'left')),X=rich(m,f,lh),pc=xm&&!q&&X.text.trim()?XCOL[xi++%2]:C.ink;if(q&&!X.text.trim())return;
       out.push({kind:'para',text:X.text,wf:X.wf,lh,ind,gap,est:wrapP(X.text,colW-ind,X.wf).length*lh,
-        drawLine:(c,x,y,a,e,lw,avail)=>{const x0=q?x+ind:al==='center'?x+(avail-lw)/2:al==='right'?x+avail-lw:x;if(q){c.fillStyle=C.acc;c.fillRect(x,y,3,lh)}if(pill&&lw){c.fillStyle=pill;const ph=lh*.82;rr(c,x0-10,y+(lh-ph)/2,lw+20,ph,ph/2,0);c.fill()}const col=q?rgba(C.ink,.82):small?C.acc:C.ink,rest=X.text.slice(e).replace(/^ +/,'');if(al==='justify'&&rest&&rest[0]!=='\n')X.drawJ(c,x0,y,a,e,col,avail);else X.drawR(c,x0,y,a,e,col)}});
+        drawLine:(c,x,y,a,e,lw,avail)=>{const x0=q?x+ind:al==='center'?x+(avail-lw)/2:al==='right'?x+avail-lw:x;if(q){c.fillStyle=C.acc;c.fillRect(x,y,3,lh)}if(pill&&lw){c.fillStyle=pill;const ph=lh*.82;rr(c,x0-10,y+(lh-ph)/2,lw+20,ph,ph/2,0);c.fill()}const col=q?rgba(C.ink,.82):small?C.acc:pc,rest=X.text.slice(e).replace(/^ +/,'');if(al==='justify'&&rest&&rest[0]!=='\n')X.drawJ(c,x0,y,a,e,col,avail);else X.drawR(c,x0,y,a,e,col)}});
       return;
     }
     if(!m.text.trim())return;
@@ -835,7 +840,7 @@ function paginate(bs,o){
 }
 const usedH=p=>Math.max(0,...p.cols.map(k=>k.used));
 function layout(){
-  const C=cfg(),mc=document.createElement('canvas').getContext('2d');if(isMag()){C.pad=Math.round(C.pad*.6);C.cols=1}
+  const C=cfg(),mc=document.createElement('canvas').getContext('2d');if(isMag()){C.pad=Math.round(C.pad*.6);C.cols=1}C.padT=C.padB=C.pad;if(mode==='basic'&&template==='xmas')C.padT=C.padB=Math.max(C.pad,XPAD);
   const cw=isMag()?W*MAG.x-C.pad-MAG.gap:W-2*C.pad,ox=isMag()&&magSide==='left'?W-C.pad-cw:C.pad;
   const colW=(cw-(C.cols-1)*C.gut)/C.cols,bs=blocks(mc,C,colW,cw,readModel()),cr=creditText(),after=$('crPos').value==='after',cal=$('crAl').value;
   // 본문 바로 밑에 붙는 하단 문구
@@ -844,11 +849,11 @@ function layout(){
   if(isMag()&&(mt.big||mt.small)){const T=tools(mc,C),bf=`600 30px ${C.font}`;mc.font=bf;T.ls(0);const bl=mt.big?wrapP(mt.big,cw,(a,b)=>mc.measureText(mt.big.slice(a,b)).width):[];const h=bl.length*37.5+(mt.small?24:0);
     bs.unshift({kind:'box',h,gap:C.GAP+14,draw:(c,x,y)=>{const t=tools(c,C);t.ls(0);c.fillStyle=C.ink;c.font=bf;c.textAlign='left';bl.forEach(([a,e],j)=>c.fillText(mt.big.slice(a,e),x,y+29+j*37.5));
       if(mt.small){c.font='11px Arial';t.ls(3);c.globalAlpha=.75;c.fillText(mt.small,x,y+bl.length*37.5+17);c.globalAlpha=1;t.ls(0)}}})}
-  if(cr&&after&&!isMag()&&!isEbook())bs.push({kind:'box',h:20,gap:0,pre:C.GAP+8,draw:(c,x,y)=>{const t=tools(c,C);c.font='12px Arial';c.fillStyle=C.acc;t.ls(3);c.textAlign=cal;c.fillText(cr,cal==='left'?x:cal==='right'?x+colW:x+colW/2,y+14);t.ls(0);c.textAlign='left'}});
-  const stamp=$('crPos').value==='stamp',footH=cr&&!after&&!isMag()&&!isEbook()?(stamp?STAMP_R*2-14:$('crLine').checked?54:36):0,bottom=C.pad,r=isMag()?2/3:RATIO[$('ratio').value]||0,pinH=l=>l.reduce((a,b)=>a+b.h+C.GAP,0);
+  if(cr&&after&&!isMag()&&!isEbook())((bx)=>{if($('crPg').value==='all')for(let i=bs.length-1;i>=0;i--)if(bs[i].brk==='page')bs.splice(i,0,{...bx});bs.push(bx)})({kind:'box',h:20,gap:0,pre:C.GAP+8,draw:(c,x,y)=>{const t=tools(c,C);c.font='12px Arial';c.fillStyle=C.acc;t.ls(3);c.textAlign=cal;c.fillText(cr,cal==='left'?x:cal==='right'?x+colW:x+colW/2,y+14);t.ls(0);c.textAlign='left'}});
+  const stamp=$('crPos').value==='stamp',footH=cr&&!after&&!isMag()&&!isEbook()?(stamp?STAMP_R*2-14:$('crLine').checked?54:36):0,bottom=C.padB,r=isMag()?2/3:RATIO[$('ratio').value]||0,pinH=l=>l.reduce((a,b)=>a+b.h+C.GAP,0);
   const opt=fn=>({cols:C.cols,C,colW,mc,colH:fn});let pages;
   if(r){
-    const H=Math.round(W*r),base=H-C.pad-bottom-footH;
+    const H=Math.round(W*r),base=H-C.padT-bottom-footH;
     bs.forEach(b=>{if(b.kind==='pin'&&b.h>base*.6){b.w*=base*.6/b.h;b.h=base*.6}});
     let res=[];for(let it=0;it<6;it++){pages=paginate(bs,opt(p=>base-(res[p]||0)));const nr=pages.map(p=>pinH(p.pins.top)+pinH(p.pins.bot));if(nr.join()===res.join())break;res=nr}
     pages.forEach(p=>p.H=H);
@@ -866,7 +871,7 @@ function layout(){
       }
       pages.push(...ps);
     });
-    pages.forEach(p=>p.H=Math.max(560,Math.ceil(C.pad+pinH(p.pins.top)+usedH(p)+pinH(p.pins.bot)+bottom+footH)));
+    pages.forEach(p=>p.H=Math.max(560,Math.ceil(C.padT+pinH(p.pins.top)+usedH(p)+pinH(p.pins.bot)+bottom+footH)));
   }
   return{C,colW,cw,ox,pages,footH,pinH};
 }
@@ -876,26 +881,42 @@ function drawPage(ctx,L,pi){
   ctx.fillStyle=f;ctx.fillRect(0,0,w,H);
   if(isPhoto()&&bgEl&&bgEl.complete&&bgEl.naturalWidth){const k=bgCrop(H/w);ctx.drawImage(bgEl,k.dx*w,k.dy*w,k.dw*w,k.dh*w);const v=bgVeil();if(v.o){ctx.globalAlpha=v.o;ctx.fillStyle=v.col;ctx.fillRect(0,0,w,H);ctx.globalAlpha=1}}
   if(mode==='basic'&&template==='air')airBorder(ctx,w,H);
+  if(mode==='basic'&&template==='xmas')xmasDecor(ctx,w,H);
   if(isMag()){const hw=w*MAG.w,hh=H*MAG.h,hy=H*MAG.y,hx=magSide==='left'?w*(1-MAG.x-MAG.w):w*MAG.x;ctx.save();ctx.beginPath();ctx.rect(hx,hy,hw,hh);ctx.clip();
     if(magEl&&magEl.naturalWidth){const k=cropF(magEl.naturalWidth,magEl.naturalHeight,hh/hw,$('magZ').value/100,$('magPx').value/100,$('magPy').value/100);ctx.drawImage(magEl,hx+k.dx*hw,hy+k.dy*hw,k.dw*hw,k.dh*hw);const v=magVeil();if(v.o){ctx.globalAlpha=v.o;ctx.fillStyle=v.col;ctx.fillRect(hx,hy,hw,hh);ctx.globalAlpha=1}}
     else{ctx.fillStyle=rgba($('ink').value,.1);ctx.fillRect(hx,hy,hw,hh)}ctx.restore()}
-  ctx.textAlign='left';let top=C.pad;
+  ctx.textAlign='left';let top=C.padT;
   for(const b of pg.pins.top){b.draw(ctx,X0+(cw-b.w)/2,top,b.w,b.h);top+=b.h+C.GAP}
-  let yb=H-C.pad-L.footH-L.pinH(pg.pins.bot);
+  let yb=H-C.padB-L.footH-L.pinH(pg.pins.bot);
   for(const b of pg.pins.bot){yb+=C.GAP;b.draw(ctx,X0+(cw-b.w)/2,yb,b.w,b.h);yb+=b.h}
-  {const vm=isMag()?magV:centered()||isEbook()?'center':'top';if(vm!=='top'){const avail=H-C.pad-L.footH-L.pinH(pg.pins.bot)-top;top+=Math.max(0,(avail-usedH(pg))*(vm==='bottom'?1:.5))}}
+  {const vm=isMag()?magV:centered()||isEbook()?'center':'top';if(vm!=='top'){const avail=H-C.padB-L.footH-L.pinH(pg.pins.bot)-top;top+=Math.max(0,(avail-usedH(pg))*(vm==='bottom'?1:.5))}}
   pg.cols.forEach((k,ci)=>{const x=X0+ci*(colW+C.gut);k.pl.forEach(p=>p.draw(ctx,x,top+p.y))});
   if($('colRule').checked&&C.cols>1){const u=usedH(pg);if(u){ctx.strokeStyle=C.acc;ctx.lineWidth=1;ctx.globalAlpha=.55;for(let ci=1;ci<C.cols;ci++){const x=X0+ci*(colW+C.gut)-C.gut/2;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+u);ctx.stroke()}ctx.globalAlpha=1}}
   const cr=creditText();
   if(cr&&L.footH&&(last||$('crPg').value==='all')&&$('crPos').value==='stamp'){const al=$('crAl').value,R0=STAMP_R;
-    drawStamp(ctx,al==='left'?X0+R0-4:al==='right'?X1-R0+4:XC,H-C.pad-R0+22,$('credit1').value.trim(),$('credit2').value.trim(),al==='left'?1:-1)}
-  else if(cr&&L.footH&&(last||$('crPg').value==='all')){const fy=H-C.pad-L.footH,ln=$('crLine').checked,al=$('crAl').value;
+    drawStamp(ctx,al==='left'?X0+R0-4:al==='right'?X1-R0+4:XC,H-C.padB-R0+22,$('credit1').value.trim(),$('credit2').value.trim(),al==='left'?1:-1)}
+  else if(cr&&L.footH&&(last||$('crPg').value==='all')){const fy=H-C.padB-L.footH,ln=$('crLine').checked,al=$('crAl').value;
     if(ln){ctx.strokeStyle=C.acc;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X0,fy+10);ctx.lineTo(X1,fy+10);ctx.stroke()}
     ctx.font='12px Arial';ctx.fillStyle=C.acc;ctx.textAlign=al;T.ls(3);ctx.fillText(cr,al==='left'?X0:al==='right'?X1:XC,fy+L.footH-14);T.ls(0);ctx.textAlign='left'}
   if(isEbook())ebookChrome(ctx,C,w,H);
   const pn=$('pn').value;
   if(pn!=='off'){const n=pi+1,N=pages.length,s=pn==='slash'?`${n} / ${N}`:pn==='dash'?`— ${n} —`:String(n).padStart(2,'0');ctx.font='11px Arial';ctx.fillStyle=C.acc;ctx.textAlign='center';T.ls(2);ctx.fillText(s,XC,H-C.pad/2+4);T.ls(0);ctx.textAlign='left'}
 }
+// 크리스마스 우표 카드 (사용자가 준 그림): 바탕은 위·아래를 고정하고 가운데 띠만 반복해서 늘리고, 위·아래 가랜드는 각각 끝에 붙인다
+const XIMG={card:new Image(),top:new Image(),bot:new Image()};
+for(const k in XIMG){XIMG[k].onload=()=>{_xu.h=0;applyDocStyle();render()};XIMG[k].src='xmas/'+k+'.webp'}
+const XPAD=150,XCOL=['#ad0000','#0b5c00']; // 크리스마스: 문단마다 빨강(173,0,0)·초록(11,92,0) 번갈아 // 크리스마스 카드에서 본문 위·아래 여백 (가랜드 자리)
+function xmasDecor(c,w,H){
+  const I=XIMG,ok=im=>im.complete&&im.naturalWidth;
+  if(ok(I.card)){const iw=I.card.naturalWidth,ih=I.card.naturalHeight,s=w/iw,T=Math.round(ih*268/1060),P=Math.round(ih*75/1060),B0=T+7*P,th=T*s,bh=(ih-B0)*s,mid=H-th-bh;
+    if(mid<=0)c.drawImage(I.card,0,0,w,H);
+    else{c.drawImage(I.card,0,0,iw,T,0,0,w,th);const n=Math.max(1,Math.round(mid/(P*s))),tt=mid/n;for(let i=0;i<n;i++)c.drawImage(I.card,0,T,iw,P,0,th+i*tt,w,tt+.6);c.drawImage(I.card,0,B0,iw,ih-B0,0,H-bh,w,bh)}}
+  const gw=w-60,gx=30;
+  if(ok(I.top))c.drawImage(I.top,gx,30,gw,gw*I.top.naturalHeight/I.top.naturalWidth);
+  if(ok(I.bot)){const gh=gw*I.bot.naturalHeight/I.bot.naturalWidth;c.drawImage(I.bot,gx,H-30-gh,gw,gh)}
+}
+// 편집 화면용: 같은 장식을 종이 크기에 맞춰 그림으로 만들어 배경에 깐다
+let _xu={h:0,u:''};const xmasURL=()=>{const W0=680,H0=Math.max(1,Math.round(W0*doc.offsetHeight/Math.max(1,doc.offsetWidth)));if(_xu.h!==H0){const cv=document.createElement('canvas');cv.width=W0*2;cv.height=H0*2;const c=cv.getContext('2d');c.scale(2,2);xmasDecor(c,W0,H0);_xu={h:H0,u:cv.toDataURL('image/png')}}return _xu.u};
 // 항공우편 테두리
 function airBorder(ctx,w,H){const b=14;ctx.save();ctx.beginPath();ctx.rect(0,0,w,H);ctx.rect(b,b,w-2*b,H-2*b);ctx.clip('evenodd');
   for(let x0=-H;x0<w+H;x0+=48){[[0,'#d8373b'],[24,'#2c4aa0']].forEach(([o,col])=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x0+o,H);ctx.lineTo(x0+o+14,H);ctx.lineTo(x0+o+14+H,0);ctx.lineTo(x0+o+H,0);ctx.closePath();ctx.fill()})}
@@ -946,7 +967,7 @@ function drawTo(cv,R,L,pi){cv.width=W*R;cv.height=Math.round(L.pages[pi].H*R);co
 const allText=()=>readText(doc)+members.map(m=>m.name).join('')+creditText()+' ·';
 const loadFonts=()=>Promise.all([`${$('size').value}px ${$('font').value}`,`bold ${$('size').value}px ${$('font').value}`,`italic ${$('size').value}px ${$('font').value}`].map(f=>document.fonts.load(f,allText())));
 let lastDocH=0;
-function showVals(){document.querySelectorAll('[data-v]').forEach(b=>b.textContent=$(b.dataset.v).value+(b.dataset.u||''));$('bgOL').textContent=$('bgFx').value==='dark'?'어둡기':'투명도';$('magOL').textContent=$('magFx').value==='dark'?'어둡기':'투명도';$('crPgW').hidden=$('crPos').value==='after';$('crLineW').hidden=$('crPos').value!=='page'}
+function showVals(){document.querySelectorAll('[data-v]').forEach(b=>b.textContent=$(b.dataset.v).value+(b.dataset.u||''));$('bgOL').textContent=$('bgFx').value==='dark'?'어둡기':'투명도';$('magOL').textContent=$('magFx').value==='dark'?'어둡기':'투명도';$('crPgW').hidden=false;$('crLineW').hidden=$('crPos').value!=='page'}
 // Basic에서는 편집 종이 안의 글 덩어리를 세로 가운데에 둔다
 const magTitleText=()=>{const a=$('credit1').value.trim(),b=$('credit2').value.trim();return a?{big:a,small:b}:{big:b,small:''}};
 // 편집 화면용 잡지 제목 (본문 위)
@@ -965,7 +986,7 @@ const cs=getComputedStyle(doc),pb=parseFloat(cs.paddingBottom),rt=isMag()?2/3:RA
   const ch=b-t+th,avail=boxH-2*pb,p0=pb+Math.max(0,(avail-ch)*(vm==='bottom'?1:.5))+th;doc.style.paddingTop=p0+'px';if(th)placeMagTitle(p0);
 }
 function draw(){
-  showVals();if(view==='edit'){centerDoc();drawTails();placeEbook();if(((isPhoto()&&bgData)||(isMag()&&magData))&&doc.offsetHeight!==lastDocH){lastDocH=doc.offsetHeight;applyDocStyle()}}
+  showVals();if(view==='edit'){centerDoc();drawTails();placeEbook();if(((isPhoto()&&bgData)||(isMag()&&magData)||(mode==='basic'&&template==='xmas'))&&doc.offsetHeight!==lastDocH){lastDocH=doc.offsetHeight;applyDocStyle()}}
   const L=layout(),n=L.pages.length,R=+$('scale').value,hs=[...new Set(L.pages.map(p=>Math.round(p.H*R)))];
   $('meta').textContent=`${n}페이지 · ${W*R}×${hs.length>1?'가변':hs[0]}px`;
   if(view!=='out')return;
@@ -1013,7 +1034,7 @@ function syncLook(){
   document.querySelectorAll('input[name=magSide]').forEach(r=>r.checked=r.value===magSide);document.querySelectorAll('input[name=magV]').forEach(r=>r.checked=r.value===magV);
   doc.classList.toggle('t-mag',isMag());doc.classList.toggle('t-script',isScript());doc.classList.toggle('no-av',!$('avOn').checked);
   document.querySelectorAll('input[name=talk]').forEach(r=>r.checked=r.value===talkSt);$('bubOpts').hidden=talkSt==='script';$('scriptNote').hidden=talkSt!=='script';doc.classList.toggle('mag-l',magSide==='left');$('gradOpts').hidden=template!=='grad';$('photoOpts').hidden=template!=='photo';
-  doc.classList.toggle('t-msg',isMsg());doc.classList.toggle('t-dchat',mode==='dchat');doc.classList.toggle('t-air',mode==='basic'&&template==='air');doc.classList.toggle('basic',centered());
+  doc.classList.toggle('t-msg',isMsg());doc.classList.toggle('t-dchat',mode==='dchat');doc.classList.toggle('t-air',mode==='basic'&&template==='air');doc.classList.toggle('t-xmas',mode==='basic'&&template==='xmas');doc.classList.toggle('basic',centered());
   applyDocStyle();render();
 }
 const lookInk=t=>t==='photo'&&$('bgFx').value==='dark'?'#f7f3ee':presets[t][1];
@@ -1039,7 +1060,7 @@ function legacyLook(o){let t=o.template,m=o.mode||'custom',va=o.valign;
   return{t:presets[t]&&t!=='msg'?t:'classic',m,va:va==='top'?'top':'center'}}
 document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',()=>{setMode(r.value);showVals()}));
 window.addEventListener('resize',render);
-function setTemplate(t,reset){template=presets[t]&&t!=='msg'?t:'classic';if(reset){$('paper').value=presets[template][0];$('ink').value=lookInk(template)}syncLook()}
+function setTemplate(t,reset){template=presets[t]&&t!=='msg'?t:'classic';if(reset){$('paper').value=presets[template][0];$('ink').value=lookInk(template);if(template==='xmas'&&+$('mg').value<140)$('mg').value=140}syncLook()}
 document.querySelectorAll('[data-template]').forEach(b=>b.addEventListener('click',()=>setTemplate(b.dataset.template,true)));
 [...S,...CHK].forEach(id=>$(id).addEventListener('input',()=>{applyDocStyle();render()}));
 
@@ -1144,6 +1165,5 @@ $('pages').addEventListener('click',async e=>{
 try{document.execCommand('defaultParagraphSeparator',false,'div')}catch(e){}
 $('mColor').value=PAL[0];memRender();pRender();setMode(mode);buildDoc([]);
 </script>
-
 </body>
 </html>
